@@ -1,0 +1,20 @@
+FROM node:24-alpine
+
+WORKDIR /app
+
+COPY ./package.json ./package-lock.json ./
+
+#INSTALL NPM
+RUN npm install
+
+
+
+COPY ./server.js ./
+
+#expose port
+EXPOSE 3000
+
+# CMD ["npm", "start"]
+CMD ["node", "server.js"]
+
+#permet de construire mon application
